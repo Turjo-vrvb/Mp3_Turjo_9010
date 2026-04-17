@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MP3 Hosting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .box {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        audio {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        a {
+            color: #00ffcc;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🎧 MP3 Hosting Website</h2>
+
+<div class="box">
+    <input type="file" id="fileInput" accept="audio/mp3"><br><br>
+    <button onclick="uploadFile()">Upload & Play</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+function uploadFile() {
+    var file = document.getElementById("fileInput").files[0];
+
+    if (!file) {
+        alert("Select MP3 file!");
+        return;
+    }
+
+    // Local preview (NOT real hosting)
+    var url = URL.createObjectURL(file);
+
+    document.getElementById("output").innerHTML =
+        "<p>🎵 Playing:</p>" +
+        "<audio controls autoplay src='" + url + "'></audio>" +
+        "<p>🔗 Local Link:</p>" +
+        "<a href='" + url + "' target='_blank'>" + url + "</a>";
+}
+</script>
+
+</body>
+</html>
